@@ -1,0 +1,10 @@
+void __cdecl reset_one_hashboard(int chainIndex)
+{
+  set_QN_write_data_command((chainIndex << 16) | 0x8000000F);
+  while ( get_QN_write_data_command() < 0 )
+  {
+    usleep(10000u);
+  }
+
+  sleep(1u);
+}

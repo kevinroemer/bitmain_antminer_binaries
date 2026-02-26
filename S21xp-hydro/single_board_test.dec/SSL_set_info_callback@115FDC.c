@@ -1,0 +1,5 @@
+int __fastcall SSL_set_info_callback(int result, int a2)
+{
+  *(_DWORD *)(result + 208) = a2;
+  return result;
+}

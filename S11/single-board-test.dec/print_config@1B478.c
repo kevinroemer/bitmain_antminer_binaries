@@ -1,0 +1,46 @@
+int print_config()
+{
+  puts("\n\nRead Config.ini");
+  printf("Name:%s\n", Conf);
+  printf("DataCount:%d\n", dword_7B4C44);
+  printf("PassCount1:%d\n", dword_7B4C48);
+  printf("PassCount2:%d\n", dword_7B4C4C);
+  printf("PassCount3:%d\n", dword_7B4C50);
+  printf("Freq:%d\n", dword_7B4C54);
+  printf("Timeout:%d\n", dword_7B4C58);
+  printf("OpenCoreGap:%d\n", dword_7B4CAC);
+  printf("CheckTemp:%d\n", dword_7B4CB0);
+  printf("freq_e:%d\n", dword_7B4CE8);
+  printf("AsicNum:%d\n", dword_7B4C6C);
+  printf("TestMode:%d\n", dword_7B4C74);
+  printf("CheckChain:%d\n", dword_7B4C78);
+  printf("CommandMode:%d\n", dword_7B4C7C);
+  printf("ValidNonce1:%d\n", dword_7B4C80);
+  printf("ValidNonce2:%d\n", dword_7B4C84);
+  printf("ValidNonce3:%d\n", dword_7B4C88);
+  printf("Pic:%ud\n", dword_7B4C8C);
+  printf("IICPic:%ud\n", dword_7B4CB4);
+  printf("dac = %ud\n", dword_7B4CC8);
+  printf("Voltage1:%ud\n", dword_7B4C90);
+  printf("Voltage2:%ud\n", dword_7B4C94);
+  printf("Voltage3:%ud\n", dword_7B4C98);
+  printf("OpenCoreNum1 = %ud = 0x%x\n", dword_7B4CB8, dword_7B4CB8);
+  printf("OpenCoreNum2 = %ud = 0x%x\n", dword_7B4CBC, dword_7B4CBC);
+  printf("OpenCoreNum3 = %ud = 0x%x\n", dword_7B4CC0, dword_7B4CC0);
+  printf("OpenCoreNum4 = %ud = 0x%x\n", dword_7B4CC4, dword_7B4CC4);
+  printf("GetTempFrom:%d\n", dword_7B4CCC);
+  printf("TempSel:%d\n", dword_7B4CD0);
+  printf("TempSensor1:%d\n", dword_7B4CD4);
+  printf("TempSensor2:%d\n", dword_7B4CD8);
+  printf("TempSensor3:%d\n", dword_7B4CDC);
+  printf("TempSensor4:%d\n", dword_7B4CE0);
+  printf("DefaultTempOffset:%d\n", byte_7B4CE4);
+  printf("StartTemp:%d\n", dword_7B4D00);
+  printf("year:%04d\n", dword_7B4D04);
+  printf("month:%02d\n", dword_7B4D08);
+  printf("date:%02d\n", dword_7B4D0C);
+  printf("hour:%02d\n", dword_7B4D10);
+  printf("minute:%02d\n", dword_7B4D14);
+  printf("second:%02d\n", dword_7B4D18);
+  return puts("\n");
+}

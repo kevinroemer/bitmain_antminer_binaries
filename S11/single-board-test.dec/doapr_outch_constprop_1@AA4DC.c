@@ -1,0 +1,71 @@
+const void **__fastcall doapr_outch_constprop_1(const void **result, int *a2, size_t *a3, size_t *a4)
+{
+  const void **v5; // r9
+  size_t v8; // r4
+  size_t v9; // r5
+  int v10; // r0
+
+  v5 = result;
+  if ( !a2 )
+  {
+LABEL_x530:
+    v9 = *a4;
+    v8 = *a3;
+    goto LABEL_x4F2;
+  }
+
+  v8 = *a3;
+  v9 = *a4;
+  if ( *a3 != *a4 )
+  {
+    goto LABEL_x4F2;
+  }
+
+  v10 = *a2;
+  *a4 = v8 + 1024;
+  if ( v10 )
+  {
+    result = (const void **)CRYPTO_realloc(v10, v8 + 1024, (int)"b_print.c", 724);
+    *a2 = (int)result;
+    if ( !result )
+    {
+      return result;
+    }
+
+    goto LABEL_x530;
+  }
+
+  result = (const void **)CRYPTO_malloc(v8 + 1024, (int)"b_print.c", 713);
+  *a2 = (int)result;
+  if ( !result )
+  {
+    return result;
+  }
+
+  v8 = *a3;
+  if ( *a3 )
+  {
+    result = (const void **)memcpy(result, *v5, *a3);
+    v8 = *a3;
+  }
+
+  v9 = *a4;
+  *v5 = nullptr;
+
+LABEL_x4F2:
+  if ( v8 < v9 )
+  {
+    if ( *v5 )
+    {
+      *((_BYTE *)*v5 + v8) = 32;
+      *a3 = v8 + 1;
+    }
+    else
+    {
+      *(_BYTE *)(*a2 + v8) = 32;
+      *a3 = v8 + 1;
+    }
+  }
+
+  return result;
+}

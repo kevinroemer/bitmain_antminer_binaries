@@ -1,0 +1,9 @@
+int OPENSSL_load_builtin_modules()
+{
+  int v0; // r0
+  int v1; // r0
+
+  v0 = ASN1_add_oid_module();
+  v1 = ENGINE_add_conf_module(v0);
+  return EVP_add_alg_module(v1);
+}

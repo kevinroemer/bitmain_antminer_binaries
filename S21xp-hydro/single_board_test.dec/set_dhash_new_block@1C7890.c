@@ -1,0 +1,9 @@
+int32_t set_dhash_new_block()
+{
+  uint32_t v1; // [sp+4h] [bp-4h] BYREF
+
+  v1 = 0;
+  fpga_read(35u, &v1);
+  fpga_write(35u, v1 | 0x80);
+  return 0;
+}

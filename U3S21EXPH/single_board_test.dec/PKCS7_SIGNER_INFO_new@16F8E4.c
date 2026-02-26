@@ -1,0 +1,4 @@
+int PKCS7_SIGNER_INFO_new()
+{
+  return ASN1_item_new((int)PKCS7_SIGNER_INFO_it);
+}

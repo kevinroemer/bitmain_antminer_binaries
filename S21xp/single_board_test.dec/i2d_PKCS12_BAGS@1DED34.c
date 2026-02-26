@@ -1,0 +1,4 @@
+int __fastcall i2d_PKCS12_BAGS(size_t *a1, _BYTE **a2)
+{
+  return ASN1_item_i2d(a1, a2, PKCS12_BAGS_it);
+}

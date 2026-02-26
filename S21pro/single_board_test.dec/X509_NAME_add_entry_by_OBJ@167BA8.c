@@ -1,0 +1,17 @@
+char ***__fastcall X509_NAME_add_entry_by_OBJ(int **a1, char **a2, int a3, char *a4, size_t n, int a6, int a7)
+{
+  char ***result; // r0
+  char ***v9; // r4
+  int **v10; // r5
+
+  result = X509_NAME_ENTRY_create_by_OBJ(nullptr, a2, a3, a4, n);
+  v9 = result;
+  if ( result )
+  {
+    v10 = X509_NAME_add_entry(a1, (int)result, a6, a7);
+    X509_NAME_ENTRY_free(v9);
+    return (char ***)v10;
+  }
+
+  return result;
+}

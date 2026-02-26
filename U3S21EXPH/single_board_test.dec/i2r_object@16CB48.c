@@ -1,0 +1,4 @@
+bool __fastcall i2r_object(int a1, int a2, int a3, int a4)
+{
+  return BIO_printf(a3, "%*s", a4, &value) > 0 && i2a_ASN1_OBJECT(a3, a2) > 0;
+}

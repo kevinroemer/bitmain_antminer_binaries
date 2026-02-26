@@ -1,0 +1,31 @@
+int __fastcall cert_crl(_DWORD *a1, int a2)
+{
+  int result; // r0
+  int (__fastcall *v5)(_DWORD, _DWORD *); // r3
+  int v6; // [sp+Ch] [bp-8h] BYREF
+
+  if ( (*(_DWORD *)(a1[5] + 12) & 0x10) != 0
+    || (*(_DWORD *)(a2 + 16) & 0x200) == 0
+    || (a1[25] = 36, (result = ((int (__fastcall *)(_DWORD, _DWORD *))a1[8])(0, a1)) != 0) )
+  {
+    if ( X509_CRL_get0_by_cert(a2, &v6) )
+    {
+      if ( *(_DWORD *)(v6 + 16) == 8 )
+      {
+        return 2;
+      }
+      else
+      {
+        v5 = (int (__fastcall *)(_DWORD, _DWORD *))a1[8];
+        a1[25] = 23;
+        return v5(0, a1) != 0;
+      }
+    }
+    else
+    {
+      return 1;
+    }
+  }
+
+  return result;
+}

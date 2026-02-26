@@ -1,0 +1,31 @@
+int __fastcall EVP_PKEY_sign_init(int *a1)
+{
+  int v2; // r3
+  int (*v3)(void); // r3
+  int result; // r0
+
+  if ( a1 && (v2 = *a1) != 0 && *(_DWORD *)(v2 + 40) )
+  {
+    v3 = *(int (**)(void))(v2 + 36);
+    a1[4] = 8;
+    if ( v3 )
+    {
+      result = v3();
+      if ( result <= 0 )
+      {
+        a1[4] = 0;
+      }
+    }
+    else
+    {
+      return 1;
+    }
+  }
+  else
+  {
+    ERR_put_error(6, 141, 150, (int)"pmeth_fn.c", 88);
+    return -2;
+  }
+
+  return result;
+}

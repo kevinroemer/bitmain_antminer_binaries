@@ -1,0 +1,15 @@
+void set_asic_register_stage_1()
+{
+  char time_stamp[48]; // [sp+0h] [bp+0h] BYREF
+  char tmp1[2048]; // [sp+30h] [bp+30h] BYREF
+
+  set_chain_core_srst(gChain, 0);
+  set_chain_ticketmask(gChain, 4294967295u);
+  print_time_stamp(time_stamp, 48);
+  sub_4B38C("%s ");
+  sub_4B38C("%s: set TM to 0xffffffff\n");
+  strcpy(tmp1, "set TM to 0xffffffff");
+  log_to_file(tmp1, time_stamp);
+  uart_flush_rx(gChain);
+  usleep(50000u);
+}

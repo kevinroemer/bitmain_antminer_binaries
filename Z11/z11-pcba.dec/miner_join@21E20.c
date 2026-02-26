@@ -1,0 +1,4 @@
+void miner_join()
+{
+  ;
+}

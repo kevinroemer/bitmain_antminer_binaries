@@ -1,0 +1,42 @@
+int __fastcall sh_setbit(int a1, int a2, int a3)
+{
+  char v3; // r3
+  unsigned int v5; // r1
+  unsigned int v6; // r0
+  unsigned int v7; // r0
+  unsigned int v8; // r3
+  char v9; // r0
+  unsigned int v10; // r2
+  int result; // r0
+
+  v3 = a2;
+  if ( a2 < 0 || a2 >= dword_A27FD8 )
+  {
+    OPENSSL_die("assertion failed: list >= 0 && list < sh.freelist_size", "crypto/mem_sec.c", 338);
+  }
+
+  v5 = (unsigned int)dword_A27FD0 >> a2;
+  v6 = a1 - dword_A27FCC;
+  if ( ((v5 - 1) & v6) != 0 )
+  {
+    OPENSSL_die(aAssertionFaile_47, "crypto/mem_sec.c", 339);
+  }
+
+  v7 = (1 << v3) + v6 / v5;
+  if ( !v7 || v7 >= dword_A27FE8 )
+  {
+    OPENSSL_die("assertion failed: bit > 0 && bit < sh.bittable_size", "crypto/mem_sec.c", 341);
+  }
+
+  v8 = v7 >> 3;
+  v9 = v7 & 7;
+  v10 = *(unsigned __int8 *)(a3 + v8);
+  if ( ((v10 >> v9) & 1) != 0 )
+  {
+    OPENSSL_die("assertion failed: !TESTBIT(table, bit)", "crypto/mem_sec.c", 342);
+  }
+
+  result = (1 << v9) | v10;
+  *(_BYTE *)(a3 + v8) = result;
+  return result;
+}

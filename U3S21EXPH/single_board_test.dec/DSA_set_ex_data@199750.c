@@ -1,0 +1,4 @@
+int __fastcall DSA_set_ex_data(int a1, int a2, int a3)
+{
+  return CRYPTO_set_ex_data((int *)(a1 + 52), a2, a3);
+}

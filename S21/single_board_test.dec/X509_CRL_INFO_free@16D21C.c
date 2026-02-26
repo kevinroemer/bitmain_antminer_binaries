@@ -1,0 +1,4 @@
+int __fastcall X509_CRL_INFO_free(int a1)
+{
+  return ASN1_item_free(a1, (int)X509_CRL_INFO_it);
+}

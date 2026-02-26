@@ -1,0 +1,44 @@
+bool __fastcall BN_bntest_rand(int **a1, int a2, int a3, int a4)
+{
+  bool v5; // zf
+  _BOOL4 v7; // r1
+
+  if ( a2 )
+  {
+    if ( a2 < 0 )
+    {
+      goto LABEL_x2E;
+    }
+
+    v7 = a2 == 1;
+    if ( a3 <= 0 )
+    {
+      v7 = 0;
+    }
+
+    if ( v7 )
+    {
+      goto LABEL_x2E;
+    }
+
+    return bnrand_part_0(1, a1, a2, a3, a4);
+  }
+  else
+  {
+    v5 = a4 == 0;
+    if ( !a4 )
+    {
+      v5 = a3 == -1;
+    }
+
+    if ( !v5 )
+    {
+LABEL_x2E:
+      ERR_put_error(3, 127, 118, (int)"crypto/bn/bn_rand.c", 93);
+      return 0;
+    }
+
+    BN_set_word(a1, 0);
+    return 1;
+  }
+}

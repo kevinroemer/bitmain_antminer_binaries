@@ -1,0 +1,4 @@
+int __fastcall X509_REQ_get_attr_by_OBJ(int a1, int a2, int a3)
+{
+  return X509at_get_attr_by_OBJ(*(_DWORD **)(a1 + 24), a2, a3);
+}

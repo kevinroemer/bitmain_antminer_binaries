@@ -1,0 +1,4 @@
+void *EVP_camellia_128_cfb8()
+{
+  return &camellia_128_cfb8;
+}

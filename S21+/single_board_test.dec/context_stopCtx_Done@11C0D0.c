@@ -1,0 +1,26 @@
+// context.stopCtx.Done
+retval_11C0D0 __gostk context_stopCtx_Done()
+{
+  int v0; // r10
+  int v1; // r1
+  retval_11C0D0 **v2; // r1
+  void (*Inter)(void); // r0
+  _DWORD v4[2]; // [sp+4h] [bp-8h] BYREF
+  retval_11C0D0 result; // [sp+10h] [bp+4h] BYREF
+
+  v1 = *(_DWORD *)(v0 + 8);
+  v2 = *(retval_11C0D0 ***)(v0 + 16);
+  if ( v2 )
+  {
+    if ( &result == *v2 )
+    {
+      *v2 = (retval_11C0D0 *)v4;
+    }
+  }
+
+  Inter = (void (*)(void))result._p0.Context.tab[1].Inter;
+  v4[0] = result._p0.Context.data;
+  Inter();
+  result._r0 = (_chan_left_chan_struct__0)v4[1];
+  return result;
+}

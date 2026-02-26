@@ -1,0 +1,45 @@
+int *__fastcall ECDH_set_ex_data(int a1, int a2, int a3)
+{
+  _DWORD *key_method_data; // r4
+  int *result; // r0
+  int v8; // r9
+  int v9; // r0
+
+  key_method_data = EC_KEY_get_key_method_data(a1, (int)ecdh_data_dup, (int)ecdh_data_free, (int)ecdh_data_free);
+  if ( key_method_data )
+  {
+    return (int *)CRYPTO_set_ex_data(key_method_data + 4, a2, a3);
+  }
+
+  result = ECDH_DATA_new_method_constprop_0();
+  v8 = (int)result;
+  if ( result )
+  {
+    key_method_data = EC_KEY_insert_key_method_data(
+                        a1,
+                        (int)result,
+                        (int)ecdh_data_dup,
+                        (int)ecdh_data_free,
+                        (int)ecdh_data_free);
+    if ( key_method_data )
+    {
+      v9 = *(_DWORD *)(v8 + 4);
+      if ( v9 )
+      {
+        ENGINE_finish(v9);
+      }
+
+      CRYPTO_free_ex_data(13, v8, v8 + 16);
+      OPENSSL_cleanse((unsigned __int8 *)v8, 24u);
+      CRYPTO_free((void *)v8);
+    }
+    else
+    {
+      key_method_data = (_DWORD *)v8;
+    }
+
+    return (int *)CRYPTO_set_ex_data(key_method_data + 4, a2, a3);
+  }
+
+  return result;
+}

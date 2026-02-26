@@ -1,0 +1,5 @@
+void __fastcall send_data_to_pic_flash(unsigned __int8 chain, unsigned __int8 *buf)
+{
+  send_pic_command(chain);
+  send_data_to_pic_iic(chain, 2u, buf, 16u);
+}

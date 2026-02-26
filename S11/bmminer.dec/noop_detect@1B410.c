@@ -1,0 +1,4 @@
+void noop_detect()
+{
+  ;
+}

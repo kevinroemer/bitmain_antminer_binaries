@@ -1,0 +1,179 @@
+int *__fastcall c448_ed448_sign(int a1, int a2, int a3, int a4, int a5, char a6, int a7, unsigned int a8)
+{
+  int *v10; // r5
+  _BYTE *v11; // r6
+  int *result; // r0
+  int *v13; // r4
+  _DWORD *v14; // r0
+  int v15; // r4
+  _DWORD *v16; // r0
+  size_t v17; // r0
+  int v18; // r4
+  _DWORD *v19; // r0
+  size_t v20; // r0
+  char *v21; // r4
+  int v22; // r4
+  int v23; // lr
+  int v24; // r0
+  int v25; // r1
+  int v26; // r2
+  int v27; // r3
+  int v28; // r1
+  char v29; // r3
+  int v30; // r0
+  char *v31; // r6
+  int v32[3]; // [sp+0h] [bp-110h] BYREF
+  int v33; // [sp+114h] [bp+4h]
+  _BYTE *v34; // [sp+118h] [bp+8h]
+  _BYTE *v35; // [sp+11Ch] [bp+Ch]
+  char *v36; // [sp+120h] [bp+10h]
+  int v37; // [sp+124h] [bp+14h]
+  int v38; // [sp+12Ch] [bp+1Ch]
+  _BYTE v39[56]; // [sp+130h] [bp+20h] BYREF
+  _BYTE v40[56]; // [sp+168h] [bp+58h] BYREF
+  char v41[56]; // [sp+1A0h] [bp+90h] BYREF
+  _BYTE s[60]; // [sp+1D8h] [bp+C8h] BYREF
+  char v43[55]; // [sp+214h] [bp+104h] BYREF
+  char v44; // [sp+24Bh] [bp+13Bh]
+  char v45; // [sp+24Ch] [bp+13Ch]
+  _BYTE v46[63]; // [sp+24Dh] [bp+13Dh] BYREF
+
+  v38 = a1;
+  v37 = a3;
+  v10 = (int *)EVP_MD_CTX_new();
+  v11 = s;
+  memset(s, 0, 57u);
+  result = v10;
+  if ( v10 )
+  {
+    v13 = (int *)EVP_MD_CTX_new();
+    if ( v13 )
+    {
+      v14 = (_DWORD *)EVP_shake256();
+      if ( EVP_DigestInit_ex(v13, v14, nullptr)
+        && EVP_DigestUpdate((int)v13, a2, 57)
+        && EVP_DigestFinalXOF(v13, (int)v43, 114) )
+      {
+        v35 = v39;
+        EVP_MD_CTX_free(v13);
+        v45 = 0;
+        v44 |= 128u;
+        v43[0] &= 252u;
+        v36 = v41;
+        curve448_scalar_decode_long(v39, v43);
+        strcpy(v41, "SigEd448");
+        if ( a8 > 255 )
+        {
+          goto LABEL_xDB6;
+        }
+
+        v33 = (unsigned __int8)a8;
+        v34 = v40;
+        v40[1] = a8;
+        v40[0] = a6 != 0;
+        v16 = (_DWORD *)EVP_shake256();
+        if ( !EVP_DigestInit_ex(v10, v16, nullptr) )
+        {
+          goto LABEL_xDB6;
+        }
+
+        v17 = strlen(v36);
+        if ( EVP_DigestUpdate((int)v10, (int)v36, v17)
+          && EVP_DigestUpdate((int)v10, (int)v34, 2)
+          && EVP_DigestUpdate((int)v10, a7, a8)
+          && EVP_DigestUpdate((int)v10, (int)v46, 57)
+          && EVP_DigestUpdate((int)v10, a4, a5) )
+        {
+          OPENSSL_cleanse(v43, 114u);
+          v15 = EVP_DigestFinalXOF(v10, (int)v43, 114);
+          if ( !v15 )
+          {
+            goto LABEL_xD18;
+          }
+
+          v18 = (int)v34;
+          curve448_scalar_decode_long(v34, v43);
+          OPENSSL_cleanse(v43, 114u);
+          curve448_scalar_halve(v43, v18);
+          curve448_scalar_halve(v43, v43);
+          curve448_precomputed_scalarmul(v32, (int)curve448_precomputed_base, (int)v43);
+          curve448_point_mul_by_ratio_and_encode_like_eddsa((int)s, v32);
+          curve448_point_destroy(v32);
+          curve448_scalar_destroy(v43);
+          v41[0] = a6 != 0;
+          v41[1] = v33;
+          strcpy(v43, "SigEd448");
+          v19 = (_DWORD *)EVP_shake256();
+          if ( EVP_DigestInit_ex(v10, v19, nullptr) )
+          {
+            v20 = strlen(v43);
+            if ( EVP_DigestUpdate((int)v10, (int)v43, v20) )
+            {
+              if ( EVP_DigestUpdate((int)v10, (int)v36, 2)
+                && EVP_DigestUpdate((int)v10, a7, a8)
+                && EVP_DigestUpdate((int)v10, (int)s, 57)
+                && EVP_DigestUpdate((int)v10, v37, 57)
+                && EVP_DigestUpdate((int)v10, a4, a5)
+                && EVP_DigestFinalXOF(v10, (int)v43, 114) )
+              {
+                v21 = v36;
+                curve448_scalar_decode_long(v36, v43);
+                OPENSSL_cleanse(v43, 114u);
+                curve448_scalar_mul(v21, v21, v35);
+                curve448_scalar_add(v21, v21, v34);
+                v22 = v38;
+                OPENSSL_cleanse((void *)v38, 114u);
+                v23 = v22;
+                do
+                {
+                  v23 += 16;
+                  v24 = *(_DWORD *)v11;
+                  v25 = *((_DWORD *)v11 + 1);
+                  v26 = *((_DWORD *)v11 + 2);
+                  v27 = *((_DWORD *)v11 + 3);
+                  v11 += 16;
+                  *(_DWORD *)(v23 - 16) = v24;
+                  *(_DWORD *)(v23 - 12) = v25;
+                  *(_DWORD *)(v23 - 8) = v26;
+                  *(_DWORD *)(v23 - 4) = v27;
+                }
+                while ( v11 != &s[48] );
+
+                v15 = -1;
+                v28 = *((_DWORD *)v11 + 1);
+                v29 = v11[8];
+                *(_DWORD *)v23 = *(_DWORD *)v11;
+                v30 = v38;
+                *(_DWORD *)(v23 + 4) = v28;
+                v31 = v36;
+                *(_BYTE *)(v23 + 8) = v29;
+                curve448_scalar_encode(v30 + 57, v31);
+                curve448_scalar_destroy(v35);
+                curve448_scalar_destroy(v34);
+                curve448_scalar_destroy(v31);
+                goto LABEL_xD18;
+              }
+            }
+          }
+        }
+        else
+        {
+LABEL_xDB6:
+          OPENSSL_cleanse(v43, 114u);
+        }
+      }
+      else
+      {
+        EVP_MD_CTX_free(v13);
+      }
+    }
+
+    v15 = 0;
+
+LABEL_xD18:
+    EVP_MD_CTX_free(v10);
+    return (int *)v15;
+  }
+
+  return result;
+}

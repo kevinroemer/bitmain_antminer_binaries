@@ -1,0 +1,31 @@
+int __fastcall EVP_PKEY_keygen_init(int *a1)
+{
+  int v2; // r3
+  int (*v3)(void); // r3
+  int result; // r0
+
+  if ( a1 && (v2 = *a1) != 0 && *(_DWORD *)(v2 + 32) )
+  {
+    v3 = *(int (**)(void))(v2 + 28);
+    a1[4] = 4;
+    if ( v3 )
+    {
+      result = v3();
+      if ( result <= 0 )
+      {
+        a1[4] = 0;
+      }
+    }
+    else
+    {
+      return 1;
+    }
+  }
+  else
+  {
+    ERR_put_error(6, 147, 150, (int)"pmeth_gn.c", 118);
+    return -2;
+  }
+
+  return result;
+}

@@ -1,0 +1,17 @@
+char *__cdecl set_int_range(const char *arg, int *i, int min, int max)
+{
+  char *err; // [sp+14h] [bp-8h]
+
+  err = opt_set_intval(arg, i);
+  if ( err )
+  {
+    return err;
+  }
+
+  if ( min <= *i && max >= *i )
+  {
+    return nullptr;
+  }
+
+  return "Value out of range";
+}

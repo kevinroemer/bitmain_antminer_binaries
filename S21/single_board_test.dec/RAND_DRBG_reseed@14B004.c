@@ -1,0 +1,110 @@
+bool __fastcall RAND_DRBG_reseed(_DWORD *a1, int a2, unsigned int a3, int a4)
+{
+  int v4; // r5
+  unsigned int v7; // r8
+  int (__fastcall *v8)(_DWORD *, int *, _DWORD, _DWORD, _DWORD, int); // r5
+  unsigned int v9; // r0
+  unsigned int v10; // r5
+  void (__fastcall *v11)(_DWORD *); // r3
+  int v13; // r1
+  time_t v14; // r0
+  int v15; // r3
+  unsigned int *v16; // r3
+  unsigned int v17; // r2
+  int v18; // [sp+Ch] [bp-4h] BYREF
+
+  v4 = a1[23];
+  v18 = 0;
+  if ( v4 == 2 )
+  {
+    ERR_put_error(36, 110, 114, (int)"crypto/rand/drbg_lib.c", 409);
+    return 0;
+  }
+
+  if ( !v4 )
+  {
+    ERR_put_error(36, 110, 115, (int)"crypto/rand/drbg_lib.c", 413);
+    return 0;
+  }
+
+  if ( a2 )
+  {
+    v7 = a3;
+    if ( a1[15] < a3 )
+    {
+      ERR_put_error(36, 110, 102, (int)"crypto/rand/drbg_lib.c", 420);
+      return 0;
+    }
+
+    v8 = (int (__fastcall *)(_DWORD *, int *, _DWORD, _DWORD, _DWORD, int))a1[61];
+    a1[23] = 2;
+    if ( v8 )
+    {
+      goto LABEL_x34;
+    }
+  }
+  else
+  {
+    v8 = (int (__fastcall *)(_DWORD *, int *, _DWORD, _DWORD, _DWORD, int))a1[61];
+    v7 = 0;
+    a1[23] = 2;
+    if ( v8 )
+    {
+LABEL_x34:
+      v9 = v8(a1, &v18, a1[8], a1[10], a1[11], a4);
+      v10 = v9;
+      if ( v9 < a1[10] || v9 > a1[11] )
+      {
+        goto LABEL_x58;
+      }
+
+      v13 = v18;
+
+LABEL_x96:
+      if ( (*(int (__fastcall **)(_DWORD *, int, unsigned int, int, unsigned int))(a1[60] + 4))(a1, v13, v10, a2, v7) )
+      {
+        a1[23] = 1;
+        a1[16] = 1;
+        v14 = time(nullptr);
+        v15 = a1[20];
+        a1[18] = v14;
+        if ( v15 )
+        {
+          if ( !a1[1] )
+          {
+            v16 = a1 + 21;
+            do
+            {
+              v17 = __ldrex(v16);
+            }
+            while ( __strex(v17 + 1, v16) );
+          }
+        }
+      }
+
+      goto LABEL_x6C;
+    }
+  }
+
+  v13 = a1[10];
+  if ( !v13 )
+  {
+    v10 = 0;
+    goto LABEL_x96;
+  }
+
+LABEL_x58:
+  ERR_put_error(36, 110, 110, (int)"crypto/rand/drbg_lib.c", 432);
+
+LABEL_x6C:
+  if ( v18 )
+  {
+    v11 = (void (__fastcall *)(_DWORD *))a1[62];
+    if ( v11 )
+    {
+      v11(a1);
+    }
+  }
+
+  return a1[23] == 1;
+}

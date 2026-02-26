@@ -1,0 +1,4 @@
+void llist_dtor()
+{
+  ;
+}

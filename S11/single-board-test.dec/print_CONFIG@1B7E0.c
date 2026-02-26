@@ -1,0 +1,42 @@
+int print_CONFIG()
+{
+  puts("\n\nparameter processed after Reading Config.ini");
+  printf("DataCount:%d\n", conf);
+  printf("PassCount1:%d\n", dword_FB5DD0);
+  printf("PassCount2:%d\n", dword_FB5DD4);
+  printf("PassCount3:%d\n", dword_FB5DD8);
+  printf("Freq:%d\n", dword_FB5DDC);
+  printf("Timeout:%d\n", dword_FB5DE0);
+  printf("OpenCoreGap:%d\n", dword_FB5E14);
+  printf("CheckTemp:%d\n", dword_FB5E18);
+  printf("TestMode:%d\n", dword_FB5DF0);
+  printf("CommandMode:%d\n", dword_FB5DF4);
+  printf("ValidNonce1:%d\n", dword_FB5DF8);
+  printf("ValidNonce2:%d\n", dword_FB5DFC);
+  printf("ValidNonce3:%d\n", dword_FB5E00);
+  printf("Pic:%ud\n", dword_FB5E04);
+  printf("IICPic:%ud\n", dword_FB5E1C);
+  printf("dac:%ud\n", dword_FB5E38);
+  printf("Voltage1:%ud\n", dword_FB5E08);
+  printf("Voltage2:%ud\n", dword_FB5E0C);
+  printf("Voltage3:%ud\n", dword_FB5E10);
+  printf("OpenCoreNum1 = %ud = 0x%x\n", dword_FB5E28, dword_FB5E28);
+  printf("OpenCoreNum2 = %ud = 0x%x\n", dword_FB5E2C, dword_FB5E2C);
+  printf("OpenCoreNum3 = %ud = 0x%x\n", dword_FB5E30, dword_FB5E30);
+  printf("OpenCoreNum4 = %ud = 0x%x\n", dword_FB5E34, dword_FB5E34);
+  printf("GetTempFrom:%d\n", dword_FB5E3C);
+  printf("TempSel:%d\n", dword_FB5E40);
+  printf("TempSensor1:%d\n", (unsigned __int8)byte_FB5E44);
+  printf("TempSensor2:%d\n", (unsigned __int8)byte_FB5E45);
+  printf("TempSensor3:%d\n", (unsigned __int8)byte_FB5E46);
+  printf("TempSensor4:%d\n", (unsigned __int8)byte_FB5E47);
+  printf("DefaultTempOffset:%d\n", byte_FB5E48);
+  printf("StartTemp:%d\n", byte_FB5E64);
+  printf("year:%04d\n", dword_FB5E68);
+  printf("month:%02d\n", dword_FB5E6C);
+  printf("date:%02d\n", dword_FB5E70);
+  printf("hour:%02d\n", dword_FB5E74);
+  printf("minute:%02d\n", dword_FB5E78);
+  printf("second:%02d\n", dword_FB5E7C);
+  return puts("\n");
+}

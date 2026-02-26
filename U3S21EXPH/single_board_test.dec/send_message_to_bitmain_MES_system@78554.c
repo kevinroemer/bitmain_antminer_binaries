@@ -1,0 +1,69 @@
+bool __cdecl send_message_to_bitmain_MES_system(char *data, int32_t data_len)
+{
+  char time_stamp[48]; // [sp+Ch] [bp+Ch] BYREF
+  char tmp1[2051]; // [sp+3Ch] [bp+3Ch] BYREF
+  uint8_t send_counter; // [sp+83Fh] [bp+83Fh]
+  ssize_t i; // [sp+840h] [bp+840h]
+  bool ret; // [sp+846h] [bp+846h]
+  uint8_t max_send_counter; // [sp+847h] [bp+847h]
+
+  i = 0;
+  send_counter = 0;
+  max_send_counter = 5;
+  ret = 0;
+  print_time_stamp(time_stamp, 48);
+  sub_4B38C("%s ");
+  sub_4B38C("%s:  \n");
+  strcpy(tmp1, " ");
+  log_to_file(tmp1, time_stamp);
+  send_counter = 0;
+  while ( send_counter < (unsigned int)max_send_counter )
+  {
+    i = sub_4B4D4(bitmain_MES_system_clientSocket, data, data_len, 0);
+    if ( i )
+    {
+      if ( i >= 0 )
+      {
+        ret = 1;
+        print_time_stamp(time_stamp, 48);
+        sub_4B38C("%s ");
+        sub_4B38C("%s: done\n");
+        strcpy(tmp1, "done");
+        log_to_file(tmp1, time_stamp);
+        break;
+      }
+
+      print_time_stamp(time_stamp, 48);
+      sub_4B38C("%s ");
+      sub_4B38C("%s: Socket return back: %d\n");
+      sub_4B58C(tmp1, 2048u, "Socket return back: %d");
+      log_to_file(tmp1, time_stamp);
+    }
+    else
+    {
+      print_time_stamp(time_stamp, 48);
+      sub_4B38C("%s ");
+      sub_4B38C("%s: Timeout. MES close socket\n");
+      strcpy(tmp1, "Timeout. MES close socket");
+      log_to_file(tmp1, time_stamp);
+    }
+
+    ++max_send_counter;
+  }
+
+  if ( !ret )
+  {
+    lcd_clear_result();
+    lcd_show(0, Local_Config_Information->Hash_Board.Board_Name);
+    lcd_show(1, "send message to");
+    lcd_show(2, "MES system");
+    lcd_show(3, "fail");
+    print_time_stamp(time_stamp, 48);
+    sub_4B38C("%s ");
+    sub_4B38C("%s: send message to MES system fail\n");
+    strcpy(tmp1, "send message to MES system fail");
+    log_to_file(tmp1, time_stamp);
+  }
+
+  return ret;
+}

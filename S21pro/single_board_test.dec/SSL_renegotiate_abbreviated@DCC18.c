@@ -1,0 +1,40 @@
+int __fastcall SSL_renegotiate_abbreviated(_DWORD *a1)
+{
+  _DWORD *v1; // r1
+  _BOOL4 v3; // r0
+  int (__fastcall *v4)(_DWORD *); // r2
+
+  v1 = (_DWORD *)a1[1];
+  if ( (*(_DWORD *)(v1[25] + 48) & 8) != 0 )
+  {
+    goto LABEL_x3E;
+  }
+
+  v3 = *v1 >= 772;
+  if ( *v1 == 65536 )
+  {
+    v3 = 0;
+  }
+
+  if ( v3 )
+  {
+    ERR_put_error(20, 546, 266, "ssl/ssl_lib.c", 2175);
+    return 0;
+  }
+  else
+  {
+LABEL_x3E:
+    if ( (a1[315] & 0x40000000) != 0 )
+    {
+      ERR_put_error(20, 546, 339, "ssl/ssl_lib.c", 2180);
+      return 0;
+    }
+    else
+    {
+      a1[8] = 0;
+      v4 = (int (__fastcall *)(_DWORD *))v1[12];
+      a1[379] = 1;
+      return v4(a1);
+    }
+  }
+}

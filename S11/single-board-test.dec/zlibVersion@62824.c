@@ -1,0 +1,4 @@
+const char *zlibVersion()
+{
+  return "1.2.8";
+}

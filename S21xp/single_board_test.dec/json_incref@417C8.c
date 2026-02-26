@@ -1,0 +1,22 @@
+json_t *__cdecl json_incref(json_t *json)
+{
+  unsigned int *p_refcount; // r3
+  unsigned int v2; // r2
+
+  if ( json )
+  {
+    if ( json->refcount != -1 )
+    {
+      p_refcount = (unsigned int *)&json->refcount;
+      do
+      {
+        v2 = __ldrex(p_refcount);
+      }
+      while ( __strex(v2 + 1, p_refcount) );
+
+      __dmb(15u);
+    }
+  }
+
+  return json;
+}

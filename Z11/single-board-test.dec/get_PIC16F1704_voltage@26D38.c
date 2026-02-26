@@ -1,0 +1,89 @@
+int __fastcall get_PIC16F1704_voltage(unsigned __int8 a1, unsigned __int8 a2, unsigned __int8 *a3)
+{
+  int v3; // r4
+  char s[1024]; // [sp+28h] [bp+10h] BYREF
+  int v10; // [sp+428h] [bp+410h]
+  char v11; // [sp+42Ch] [bp+414h]
+  char v12; // [sp+42Dh] [bp+415h]
+  int v13; // [sp+430h] [bp+418h]
+  unsigned __int8 v14; // [sp+434h] [bp+41Ch]
+  __int16 v15; // [sp+438h] [bp+420h]
+  unsigned __int16 v16; // [sp+43Ch] [bp+424h]
+  char v17; // [sp+43Eh] [bp+426h]
+  unsigned __int8 i; // [sp+43Fh] [bp+427h]
+  _BYTE vars0[16]; // [sp+440h] [bp+428h] BYREF
+
+  v17 = 4;
+  v15 = 7168;
+  v13 = 255;
+  v14 = 0;
+  v10 = 402958933;
+  v16 = 28;
+  v11 = 0;
+  v12 = 28;
+  pthread_mutex_lock(&i2c_mutex);
+  for ( i = 0; i <= 5u; ++i )
+  {
+    write_pic(a1, a2, vars0[i - 24]);
+  }
+
+  usleep(200000u);
+  for ( i = 0; i <= 4u; ++i )
+  {
+    v3 = i;
+    *((_BYTE *)&v13 + v3) = read_pic(a1, a2);
+  }
+
+  pthread_mutex_unlock(&i2c_mutex);
+  if ( use_syslog || opt_log_output || opt_log_level > 1 )
+  {
+    snprintf(
+      s,
+      1024u,
+      "--- %s: read_back_data[0] = 0x%x, read_back_data[1] = 0x%x, read_back_data[2] = 0x%x, read_back_data[3] = 0x%x, re"
+      "ad_back_data[4] = 0x%x\n",
+      "get_PIC16F1704_voltage",
+      (unsigned __int8)v13,
+      BYTE1(v13),
+      BYTE2(v13),
+      HIBYTE(v13),
+      v14);
+    applog(2, s, 0);
+  }
+
+  if ( BYTE1(v13) == 24 && (unsigned __int8)v13 == 5 )
+  {
+    v16 = BYTE2(v13) + BYTE1(v13) + (unsigned __int8)v13;
+    if ( HIBYTE(v16) == HIBYTE(v13) && (unsigned __int8)v16 == v14 )
+    {
+      *a3 = BYTE2(v13);
+      if ( use_syslog || opt_log_output || opt_log_level > 1 )
+      {
+        snprintf(s, 1024u, "--- %s ok, voltage = 0x%02x\n\n", "get_PIC16F1704_voltage", *a3);
+        applog(2, s, 0);
+      }
+
+      return 1;
+    }
+    else
+    {
+      if ( use_syslog || opt_log_output || opt_log_level > 1 )
+      {
+        snprintf(s, 1024u, "--- %s failed! crc = 0x%04x\n\n", "get_PIC16F1704_voltage", v16);
+        applog(2, s, 0);
+      }
+
+      return 0;
+    }
+  }
+  else
+  {
+    if ( use_syslog || opt_log_output || opt_log_level > 1 )
+    {
+      snprintf(s, 1024u, "--- %s failed!\n\n", "get_PIC16F1704_voltage");
+      applog(2, s, 0);
+    }
+
+    return 0;
+  }
+}

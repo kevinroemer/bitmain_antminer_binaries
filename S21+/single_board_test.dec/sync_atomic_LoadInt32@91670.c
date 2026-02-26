@@ -1,0 +1,6 @@
+// sync/atomic.LoadInt32
+// attributes: thunk
+void __gostk sync_atomic_LoadInt32()
+{
+  internal_runtime_atomic_Load();
+}

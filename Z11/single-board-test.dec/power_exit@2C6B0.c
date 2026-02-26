@@ -1,0 +1,4 @@
+void power_exit()
+{
+  ;
+}

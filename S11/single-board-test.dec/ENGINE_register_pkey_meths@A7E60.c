@@ -1,0 +1,16 @@
+int __fastcall ENGINE_register_pkey_meths(int a1)
+{
+  int (*v2)(void); // r4
+  int v3; // r0
+  int v5; // [sp+Ch] [bp-8h]
+
+  v2 = *(int (**)(void))(a1 + 44);
+  if ( v2 && (v3 = v2(), v3 > 0) )
+  {
+    return engine_table_register(&pkey_meth_table, engine_unregister_all_pkey_meths, a1, v5, v3, 0);
+  }
+  else
+  {
+    return 1;
+  }
+}

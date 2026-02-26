@@ -1,0 +1,12 @@
+json_t *__cdecl json_incref(json_t *json)
+{
+  if ( json )
+  {
+    if ( json->refcount != -1 )
+    {
+      ++json->refcount;
+    }
+  }
+
+  return json;
+}

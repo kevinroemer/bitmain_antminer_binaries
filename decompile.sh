@@ -1,35 +1,49 @@
 #!/usr/bin/env bash
 
-# Clean Cache
-# rm -rf ./_ghidra
+haruspex DR5/single-board-test
+haruspex DR5/test_demo
 
-ghidrecomp --output-path _ghidra DR5/single-board-test
-ghidrecomp --output-path _ghidra DR5/test_demo
-ghidrecomp --output-path _ghidra S9k/cgminer
-ghidrecomp --output-path _ghidra S9k/poweroff_hashboard
-ghidrecomp --output-path _ghidra S9SES9KTestJig/bitmain_axi.ko
-ghidrecomp --output-path _ghidra S9SES9KTestJig/bmminer
-ghidrecomp --output-path _ghidra S9SES9KTestJig/eeprom_test
-ghidrecomp --output-path _ghidra S9SES9KTestJig/fpga_mem_driver.ko
-ghidrecomp --output-path _ghidra S11/bmminer
-ghidrecomp --output-path _ghidra S11/single-board-test
-ghidrecomp --output-path _ghidra S17/single-board-test
-ghidrecomp --output-path _ghidra S17e/cgminer
-ghidrecomp --output-path _ghidra S17pro/single-board-test
-ghidrecomp --output-path _ghidra T9+/bmminer
-ghidrecomp --output-path _ghidra T17/cgminer
-ghidrecomp --output-path _ghidra T17e/cgminer
-ghidrecomp --output-path _ghidra Z9-mini/single-board-test
-ghidrecomp --output-path _ghidra Z9-mini/single-board-test-default
-ghidrecomp --output-path _ghidra Z9-mini/single-board-test-ok
-ghidrecomp --output-path _ghidra Z9-mini/test_demo
-ghidrecomp --output-path _ghidra Z11/single-board-test
-ghidrecomp --output-path _ghidra Z11/z11-pcba
-ghidrecomp --output-path _ghidra Z15/single-board-test
-ghidrecomp --output-path _ghidra S21/single_board_test
-ghidrecomp --output-path _ghidra S21+/single_board_test
-ghidrecomp --output-path _ghidra S21pro/single_board_test
-ghidrecomp --output-path _ghidra S21xp/single_board_test
-ghidrecomp --output-path _ghidra S21xp/single_board_test
-ghidrecomp --output-path _ghidra S21xp-hydro/single_board_test
-ghidrecomp --output-path _ghidra U3S21EXPH/single_board_test
+haruspex S9k/cgminer
+haruspex S9k/poweroff_hashboard
+
+haruspex S9SES9KTestJig/bitmain_axi.ko
+haruspex S9SES9KTestJig/bmminer
+haruspex S9SES9KTestJig/eeprom_test
+haruspex S9SES9KTestJig/fpga_mem_driver.ko
+
+haruspex S11/bmminer
+haruspex S11/single-board-test
+
+haruspex S17/single-board-test
+
+haruspex S17e/cgminer
+
+haruspex S17pro/single-board-test
+
+haruspex S21/single_board_test
+
+haruspex S21+/single_board_test
+
+haruspex S21pro/single_board_test
+
+haruspex S21xp/single_board_test
+
+haruspex S21xp-hydro/single_board_test
+
+haruspex T9+/bmminer
+
+haruspex T17/cgminer
+
+haruspex T17e/cgminer
+
+haruspex U3S21EXPH/single_board_test
+
+haruspex Z9-mini/single-board-test
+haruspex Z9-mini/single-board-test-default
+haruspex Z9-mini/single-board-test-ok
+haruspex Z9-mini/test_demo
+
+haruspex Z11/single-board-test
+haruspex Z11/z11-pcba
+
+haruspex Z15/single-board-test

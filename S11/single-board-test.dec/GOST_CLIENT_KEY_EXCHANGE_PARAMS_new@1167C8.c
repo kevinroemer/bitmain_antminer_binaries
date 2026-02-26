@@ -1,0 +1,4 @@
+int GOST_CLIENT_KEY_EXCHANGE_PARAMS_new()
+{
+  return ASN1_item_new((int)GOST_CLIENT_KEY_EXCHANGE_PARAMS_it);
+}

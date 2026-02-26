@@ -1,8 +1,0 @@
-*.log
-
-# Too Large For Github
-_ghidra/ghidra_projects
-_ghidra/symbols
-
-# Ida Database Files
-*.i64

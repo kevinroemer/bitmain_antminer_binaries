@@ -1,0 +1,105 @@
+// internal/abi.(*Type).ExportedMethods
+_slice_internal_abi_Method __gostk internal_abi__ptr_Type_ExportedMethods(internal_abi_Type *t)
+{
+  int v1; // r10
+  int v2; // r1
+  internal_abi_Type *v3; // r0
+  unsigned int v4; // r1
+  int PtrBytes_high; // r2
+  internal_abi_Method *v6; // r0
+  _slice_internal_abi_Method result; // [sp+14h] [bp+8h]
+
+  v2 = *(_DWORD *)(v1 + 8);
+  if ( (t->TFlag & 1) == 0 )
+  {
+    v3 = nullptr;
+    goto LABEL_x220;
+  }
+
+  v4 = t->Kind_ & 0x1F;
+  if ( v4 > 20 )
+  {
+    if ( v4 > 22 )
+    {
+      if ( v4 == 23 )
+      {
+        v3 = (internal_abi_Type *)((char *)t + 36);
+        goto LABEL_x220;
+      }
+
+      if ( v4 == 25 )
+      {
+        v3 = (internal_abi_Type *)((char *)t + 48);
+        goto LABEL_x220;
+      }
+
+      goto LABEL_x21C;
+    }
+
+    if ( v4 == 21 )
+    {
+      v3 = (internal_abi_Type *)((char *)t + 56);
+    }
+    else
+    {
+      v3 = (internal_abi_Type *)((char *)t + 36);
+    }
+  }
+  else
+  {
+    if ( v4 <= 18 )
+    {
+      if ( v4 == 17 )
+      {
+        v3 = (internal_abi_Type *)((char *)t + 44);
+        goto LABEL_x220;
+      }
+
+      if ( v4 == 18 )
+      {
+        v3 = (internal_abi_Type *)((char *)t + 40);
+        goto LABEL_x220;
+      }
+
+LABEL_x21C:
+      v3 = t + 1;
+      goto LABEL_x220;
+    }
+
+    if ( v4 == 19 )
+    {
+      v3 = (internal_abi_Type *)((char *)t + 36);
+    }
+    else
+    {
+      v3 = (internal_abi_Type *)((char *)t + 48);
+    }
+  }
+
+LABEL_x220:
+  if ( v3 )
+  {
+    if ( HIWORD(v3->PtrBytes) )
+    {
+      PtrBytes_high = HIWORD(v3->PtrBytes);
+      v6 = (internal_abi_Method *)((char *)v3 + v3->Hash);
+    }
+    else
+    {
+      PtrBytes_high = 0;
+      v6 = nullptr;
+    }
+
+    result.array = v6;
+    result.len = PtrBytes_high;
+    result.cap = PtrBytes_high;
+  }
+  else
+  {
+    result.array = nullptr;
+    result.len = 0;
+    result.cap = 0;
+  }
+
+  return result;
+}

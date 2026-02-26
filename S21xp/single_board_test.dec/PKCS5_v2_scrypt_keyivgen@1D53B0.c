@@ -1,0 +1,67 @@
+int __fastcall PKCS5_v2_scrypt_keyivgen(int *a1, const char *a2, size_t a3, _DWORD *a4, int a5, int a6, int a7)
+{
+  int **v11; // r4
+  int v12; // r0
+  unsigned int *v13; // r1
+  size_t v14; // r5
+  int v15; // r6
+  unsigned __int64 v17; // [sp+30h] [bp-5Ch] BYREF
+  unsigned __int64 v18; // [sp+38h] [bp-54h] BYREF
+  unsigned __int64 v19; // [sp+40h] [bp-4Ch] BYREF
+  unsigned __int64 v20[8]; // [sp+48h] [bp-44h] BYREF
+
+  if ( !EVP_CIPHER_CTX_cipher((int)a1) )
+  {
+    ERR_put_error(6, 180, 131, (int)"crypto/asn1/p5_scrypt.c", 224);
+
+LABEL_x4F2:
+    SCRYPT_PARAMS_free(0);
+    return 0;
+  }
+
+  v11 = (int **)ASN1_TYPE_unpack_sequence((int)SCRYPT_PARAMS_it, a4);
+  if ( !v11 )
+  {
+    ERR_put_error(6, 180, 114, (int)"crypto/asn1/p5_scrypt.c", 233);
+    goto LABEL_x4F2;
+  }
+
+  v12 = EVP_CIPHER_CTX_key_length((int)a1);
+  v13 = (unsigned int *)v11[4];
+  v14 = v12;
+  if ( !v13 || ASN1_INTEGER_get_uint64(v20, v13) && v14 == v20[0] )
+  {
+    if ( ASN1_INTEGER_get_uint64(&v19, (unsigned int *)v11[1])
+      && ASN1_INTEGER_get_uint64(&v18, (unsigned int *)v11[2])
+      && ASN1_INTEGER_get_uint64(&v17, (unsigned int *)v11[3])
+      && EVP_PBE_scrypt(nullptr, 0, 0, 0, v19, v18, v17, 0, nullptr, 0) )
+    {
+      if ( EVP_PBE_scrypt(a2, a3, (*v11)[2], **v11, v19, v18, v17, 0, v20, v14) )
+      {
+        v15 = EVP_CipherInit_ex(a1, nullptr, nullptr, (int)v20, nullptr, a7);
+      }
+      else
+      {
+        v15 = 0;
+      }
+    }
+    else
+    {
+      v15 = 0;
+      ERR_put_error(6, 180, 171, (int)"crypto/asn1/p5_scrypt.c", 256);
+    }
+  }
+  else
+  {
+    v15 = 0;
+    ERR_put_error(6, 180, 123, (int)"crypto/asn1/p5_scrypt.c", 246);
+  }
+
+  if ( v14 )
+  {
+    OPENSSL_cleanse(v20, v14);
+  }
+
+  SCRYPT_PARAMS_free((int)v11);
+  return v15;
+}

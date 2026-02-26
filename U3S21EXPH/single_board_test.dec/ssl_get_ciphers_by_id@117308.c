@@ -1,0 +1,21 @@
+int __fastcall ssl_get_ciphers_by_id(int result)
+{
+  int v1; // r3
+  int v2; // r3
+
+  v1 = result;
+  if ( result )
+  {
+    result = *(_DWORD *)(result + 120);
+    if ( !result )
+    {
+      v2 = *(_DWORD *)(v1 + 228);
+      if ( v2 )
+      {
+        return *(_DWORD *)(v2 + 8);
+      }
+    }
+  }
+
+  return result;
+}

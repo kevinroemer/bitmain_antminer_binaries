@@ -1,0 +1,117 @@
+bool get_works_ex2()
+{
+  int v1; // r0
+  char time_stamp[48]; // [sp+Ch] [bp+4h] BYREF
+  char tmp1[256]; // [sp+3Ch] [bp+34h] BYREF
+  FILE *fp; // [sp+13Ch] [bp+134h] BYREF
+  uint32_t work_count_target; // [sp+140h] [bp+138h]
+  int32_t ret; // [sp+144h] [bp+13Ch]
+  uint32_t work_count_of_asic; // [sp+148h] [bp+140h]
+  uint32_t core; // [sp+14Ch] [bp+144h]
+  uint32_t asic; // [sp+150h] [bp+148h]
+  const char *pattern_file_path; // [sp+154h] [bp+14Ch]
+
+  ret = 1;
+  if ( Local_Config_Information->Test_Info.Test_Method.Capture_Pattern )
+  {
+    print_time_stamp(time_stamp, 48);
+    printf((const char *)&off_1F9BC0, time_stamp);
+    printf("%s : capture_pattern mode will generate patter file\n", "get_works_ex2");
+    strcpy(tmp1, "capture_pattern mode will generate patter file");
+    log_to_file(tmp1, time_stamp);
+    return 1;
+  }
+  else
+  {
+    if ( Local_Config_Information->Test_Info.Test_Method.Software_Pattern )
+    {
+      pattern_file_path = "/mnt/card/BM1368-pattern/pattern_16midstate.bin";
+    }
+    else
+    {
+      pattern_file_path = "/mnt/card/BM1368-pattern/pattern_midautogen.bin";
+    }
+
+    print_time_stamp(time_stamp, 48);
+    printf((const char *)&off_1F9BC0, time_stamp);
+    printf("%s : open file %s\n", "get_works_ex2", pattern_file_path);
+    snprintf(tmp1, 256u, "open file %s", pattern_file_path);
+    log_to_file(tmp1, time_stamp);
+    fp = fopen(pattern_file_path, "r");
+    if ( fp )
+    {
+      print_time_stamp(time_stamp, 48);
+      printf((const char *)&off_1F9BC0, time_stamp);
+      printf("%s : open file succ\n", "get_works_ex2");
+      strcpy(tmp1, "open file succ");
+      log_to_file(tmp1, time_stamp);
+      work_count_target = Local_Config_Information->Hash_Board.Small_Core_Num_In_Big_Core
+                        * Local_Config_Information->Hash_Board.Big_Core_Num
+                        * Local_Config_Information->Test_Info.Test_Standard.Pattern_Number;
+      for ( asic = 0; Local_Config_Information->Hash_Board.Asic_Num > asic; ++asic )
+      {
+        work_count_of_asic = 0;
+        pattern_info_new_0.works[asic] = (work_new *)calloc(
+                                                       16u,
+                                                       Local_Config_Information->Hash_Board.Small_Core_Num_In_Big_Core
+                                                     * Local_Config_Information->Hash_Board.Big_Core_Num
+                                                     * Local_Config_Information->Test_Info.Test_Standard.Pattern_Number);
+        for ( core = 0;
+              Local_Config_Information->Hash_Board.Small_Core_Num_In_Big_Core
+            * Local_Config_Information->Hash_Board.Big_Core_Num > core;
+              ++core )
+        {
+          if ( Local_Config_Information->Test_Info.Test_Method.Software_Pattern )
+          {
+            v1 = parse_bin_file_16midstate_sf(
+                   &fp,
+                   asic,
+                   core,
+                   Local_Config_Information->Test_Info.Test_Standard.Pattern_Number);
+            work_count_of_asic += v1;
+          }
+        }
+
+        if ( work_count_of_asic < work_count_target )
+        {
+          print_time_stamp(time_stamp, 48);
+          printf((const char *)&off_1F9BC0, time_stamp);
+          printf(
+            "%s : No enough work, asic = %d, work_count = %d, work_count_target = %d.\n\n",
+            "get_works_ex2",
+            asic,
+            work_count_of_asic,
+            work_count_target);
+          snprintf(
+            tmp1,
+            256u,
+            "No enough work, asic = %d, work_count = %d, work_count_target = %d.\n",
+            asic,
+            work_count_of_asic,
+            work_count_target);
+          log_to_file(tmp1, time_stamp);
+          ret = 0;
+          break;
+        }
+      }
+
+      fclose(fp);
+      fp = nullptr;
+      print_time_stamp(time_stamp, 48);
+      printf((const char *)&off_1F9BC0, time_stamp);
+      printf("%s : succ.\n", "get_works_ex2");
+      strcpy(tmp1, "succ.");
+      log_to_file(tmp1, time_stamp);
+      return ret != 0;
+    }
+    else
+    {
+      print_time_stamp(time_stamp, 48);
+      printf((const char *)&off_1F9BC0, time_stamp);
+      printf("%s : Fail to open pattern file %s.\n\n", "get_works_ex2", pattern_file_path);
+      snprintf(tmp1, 256u, "Fail to open pattern file %s.\n", pattern_file_path);
+      log_to_file(tmp1, time_stamp);
+      return 0;
+    }
+  }
+}

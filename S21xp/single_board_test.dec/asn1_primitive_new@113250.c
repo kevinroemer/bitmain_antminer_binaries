@@ -1,0 +1,194 @@
+int __fastcall asn1_primitive_new(int *a1, int a2, int a3)
+{
+  int v3; // r3
+  void (*v6)(void); // r3
+  int v7; // r3
+  int (*v9)(void); // r3
+  int v10; // r3
+  int v11; // r0
+  _DWORD *v12; // r0
+  _DWORD *v13; // r0
+  int v14; // r2
+  int v15; // r1
+
+  if ( a2 )
+  {
+    v3 = *(_DWORD *)(a2 + 16);
+    if ( v3 )
+    {
+      if ( a3 )
+      {
+        v6 = *(void (**)(void))(v3 + 16);
+        if ( v6 )
+        {
+          v6();
+          return 1;
+        }
+
+        if ( *(_BYTE *)a2 != 5 )
+        {
+          v10 = *(_DWORD *)(a2 + 4);
+          switch ( v10 )
+          {
+            case -4:
+              goto LABEL_x2BA;
+
+            case 1:
+              goto LABEL_x2B2;
+
+            case 5:
+              goto LABEL_x2AC;
+
+            case 6:
+              goto LABEL_x2A0;
+
+            default:
+              goto LABEL_x3A4;
+          }
+        }
+
+        v10 = -1;
+        goto LABEL_x3A4;
+      }
+
+      v9 = *(int (**)(void))(v3 + 8);
+      if ( v9 )
+      {
+        return v9();
+      }
+
+      if ( *(_BYTE *)a2 != 5 )
+      {
+        v10 = *(_DWORD *)(a2 + 4);
+        switch ( v10 )
+        {
+          case -4:
+            goto LABEL_x2BA;
+
+          case 1:
+            goto LABEL_x2B2;
+
+          case 5:
+            goto LABEL_x2AC;
+
+          case 6:
+            goto LABEL_x2A0;
+
+          default:
+            goto LABEL_x374;
+        }
+      }
+
+      v10 = -1;
+    }
+    else
+    {
+      if ( *(_BYTE *)a2 != 5 )
+      {
+        v10 = *(_DWORD *)(a2 + 4);
+        switch ( v10 )
+        {
+          case -4:
+LABEL_x2BA:
+            v12 = (_DWORD *)CRYPTO_malloc(8, "crypto/asn1/tasn_new.c", 302);
+            if ( v12 )
+            {
+              v12[1] = 0;
+              v7 = 1;
+              *v12 = -1;
+              *a1 = (int)v12;
+            }
+            else
+            {
+              ERR_put_error(13, 119, 65, "crypto/asn1/tasn_new.c", 303);
+              v7 = 0;
+            }
+
+            break;
+
+          case 1:
+LABEL_x2B2:
+            v7 = 1;
+            *a1 = *(_DWORD *)(a2 + 20);
+            break;
+
+          case 5:
+LABEL_x2AC:
+            v7 = 1;
+            *a1 = 1;
+            break;
+
+          case 6:
+LABEL_x2A0:
+            v11 = OBJ_nid2obj(0);
+            v7 = 1;
+            *a1 = v11;
+            break;
+
+          default:
+            goto LABEL_x3C6;
+        }
+
+        return v7;
+      }
+
+      v10 = -1;
+
+LABEL_x3C6:
+      if ( a3 )
+      {
+LABEL_x3A4:
+        v13 = (_DWORD *)*a1;
+        v13[1] = v10;
+        v13[3] = 128;
+        *v13 = 0;
+        v13[2] = 0;
+        if ( *(_BYTE *)a2 != 5 )
+        {
+          return *a1 != 0;
+        }
+
+        v14 = *a1;
+        v15 = 192;
+        if ( *a1 )
+        {
+          v14 = 1;
+        }
+
+        goto LABEL_x39A;
+      }
+    }
+
+LABEL_x374:
+    v13 = (_DWORD *)ASN1_STRING_type_new(v10);
+    *a1 = (int)v13;
+    v7 = (int)v13;
+    if ( v13 )
+    {
+      v7 = 1;
+    }
+
+    if ( *(_BYTE *)a2 == 5 )
+    {
+      v14 = v7 & 1;
+    }
+    else
+    {
+      v14 = 0;
+    }
+
+    if ( !v14 )
+    {
+      return v7;
+    }
+
+    v15 = v13[3] | 0x40;
+
+LABEL_x39A:
+    v7 = v14;
+    v13[3] = v15;
+    return v7;
+  }
+
+  return 0;
+}

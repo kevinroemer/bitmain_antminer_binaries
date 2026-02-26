@@ -1,0 +1,4 @@
+void *EVP_aes_192_cfb128()
+{
+  return &aes_192_cfb;
+}

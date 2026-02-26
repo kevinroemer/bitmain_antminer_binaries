@@ -1,0 +1,4 @@
+int CERTIFICATEPOLICIES_new()
+{
+  return ASN1_item_new(CERTIFICATEPOLICIES_it);
+}

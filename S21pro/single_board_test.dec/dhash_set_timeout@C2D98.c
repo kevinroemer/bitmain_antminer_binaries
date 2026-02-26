@@ -1,0 +1,14 @@
+void __fastcall dhash_set_timeout(uint32_t timeout)
+{
+  uint32_t v1; // r1
+  uint32_t val[2]; // [sp+4h] [bp-8h] BYREF
+
+  v1 = (uint32_t)&loc_1FFFE;
+  if ( (unsigned int)&loc_1FFFE >= timeout )
+  {
+    v1 = timeout;
+  }
+
+  fpga_write(20u, v1 | 0x80000000);
+  fpga_read(20u, val);
+}
